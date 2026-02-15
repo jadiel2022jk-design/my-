@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz San Valentín mi enana ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e9e 50%, #fad0c4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floaters {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .heart-bg, .stitch-float {
+      position: absolute;
+      animation: float 10s infinite linear;
+      opacity: 0.85;
+    }
+
+    .heart-bg {
+      font-size: 2.4rem;
+      text-shadow: 0 0 12px rgba(255, 105, 180, 0.9);
+    }
+
+    .stitch-float {
+      width: 70px;
+      height: auto;
+      filter: drop-shadow(0 5px 12px rgba(0,0,0,0.25));
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.95; }
+      100% { transform: translateY(-20vh) rotate(540deg) scale(1.15); opacity: 0; }
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12));
+      padding: 2rem 1.8rem;
+      border-radius: 28px;
+      max-width: 420px;
+      width: 90%;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3), inset 0 0 25px rgba(255, 182, 193, 0.35);
+      border: 2px solid rgba(255, 182, 193, 0.45);
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 105, 180, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4), 0 0 18px rgba(255, 105, 180, 0.35);
+      font-weight: 800;
+    }
+    p {
+      font-size: 1.22rem;
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+      opacity: 0.97;
+    }
+    .heart {
+      font-size: 5rem;
+      animation: latido 1.2s infinite ease-in-out;
+      display: block;
+      margin: 0 auto 1.2rem;
+      text-shadow: 0 0 22px rgba(255, 0, 76, 0.6);
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    button {
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff3366, #ff6b81);
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255, 51, 102, 0.45);
+      margin: 0.7rem 0.4rem;
+      min-width: 220px;
+    }
+    button:hover {
+      transform: translateY(-5px) scale(1.06);
+      box-shadow: 0 15px 35px rgba(255, 51, 102, 0.55);
+    }
+    button.secondary {
+      background: rgba(255,255,255,0.9);
+      color: #ff3366;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .collage {
+      position: relative;
+      width: 320px;
+      height: 560px;
+      margin: 2rem auto;
+    }
+    .collage img {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      background: white;
+      padding: 10px;
+      padding-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      border-radius: 6px;
+      transition: all 0.4s ease;
+    }
+    .collage img:hover {
+      transform: scale(1.12) rotate(0deg) translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+
+    .collage img:nth-child(1) { top: 20px; left: 85px; transform: rotate(-7deg); }
+    .collage img:nth-child(2) { top: 100px; left: 10px; transform: rotate(8deg); }
+    .collage img:nth-child(3) { top: 180px; left: 145px; transform: rotate(-5deg); }
+    .collage img:nth-child(4) { top: 260px; left: 25px; transform: rotate(10deg); }
+    .collage img:nth-child(5) { top: 340px; left: 125px; transform: rotate(-8deg); }
+    .collage img:nth-child(6) { top: 420px; left: 65px; transform: rotate(6deg); }
+
+    #fotos {
+      display: none;
+      width: 100%;
+      max-width: 420px;
+      margin: 1rem auto;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.6rem 1.4rem; max-width: 92%; }
+      h1 { font-size: 2.3rem; }
+      .collage { width: 300px; height: 520px; }
+      .collage img { width: 145px; height: 145px; padding: 8px; padding-bottom: 18px; }
+      button { padding: 0.9rem 2rem; font-size: 1rem; min-width: 200px; }
+      .stitch-float { width: 55px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floaters"></div>
+
+  <div class="card" id="inicio">
+    <div class="heart">❤️</div>
+    <h1>Feliz San Valentín, mi enana</h1>
+    <p>
+      Hoy no es solo un día más…<br>
+      es el momento perfecto para recordarte que
+      <strong>eres mi persona favorita en todo el universo.</strong><br><br>
+      Gracias por tu risa, por tus locuras, por quedarte cuando todo se pone difícil
+      y por hacerme sentir que el amor de verdad existe.
+    </p>
+    <button onclick="mostrarMensaje()">Abrir tu sorpresa ❤️</button>
+    <button class="secondary" onclick="irFotos()">Ver nuestros recuerdos 📸</button>
+  </div>
+
+  <section id="fotos">
+    <div class="card">
+      <h2>Te quiero más de lo que mil palabras pueden explicar…</h2>
+      <p style="font-size: 2.8rem; margin: 1.2rem 0;">❤️‍🔥</p>
+      <div class="collage">
+        <img src="https://instagram.fsdq4-1.fna.fbcdn.net/v/t1.15752-9/566563979_1529351208266795_3192455520438758440_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&ccb=7-5&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOnRlc3QiXX0%3D&_nc_ohc=7aXZ-g0YRd4Q7kNvwGYagpW&_nc_oc=AdlQqtt2QFAY-u8C0gfdrWkeZBaF4W7PwPVA8uq6MhpWASkKsHGRWPzWAgL3Soflvpk&_nc_zt=23&_nc_ht=instagram.fsdq4-1.fna&oh=03_Q7cD4gHbpEOaXY6fsYCAU3IQTwGx0K-uRFn70KJlUv3sdzAB7w&oe=69ACF413" />
+        <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/622458316_4278218972419604_3168096284461467636_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=_kXJ-mkmjKIQ7kNvwFQ-Nq0&_nc_oc=AdlgN_eXx0uBRzq6gqXtJK63yuHQ_0M7270-ZBx5gMFRZZg_WzAkRO8icu20GkqAYvM2r9gBxYyV37DdHLsn9xr2&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD4gFnQO9YXmLVrfev1GUwaix8wTDpYkYs2uik5HAVmYGPiQ&oe=69ACDA27" />
+        <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/622801740_924109983686240_5365924417683922687_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=6dBh9fOwMKQQ7kNvwHc39ql&_nc_oc=AdmCYElpXpnUePaDk_hoMWzFOf7mnDTZaOrcX1biBk78-SYbN15dR_ewsi1mONP2T3rIEXIsKdjNvImt6NcZ8ur0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD4gEsscSetv-6M4hMC7D1kGR0EDkL2xqV2uGrypBO7ZXsAQ&oe=69ACD512" />
+        <img src="https://scontent.fsdq4-1.fna.fbcdn.net/v/t1.15752-9/538675640_1096766095880261_1032340699688874843_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_ohc=QZ8MtYP0HNMQ7kNvwGyFrHX&_nc_oc=Adkxl_JZFa_CXCzH_ojcw8sW18E32_bfRuE2wzG-piryfjhLiz2x6taIp8wwEh60qPI&_nc_zt=23&_nc_ht=scontent.fsdq4-1.fna&oh=03_Q7cD4gGUM485EAnVxMMXDuOzjn2bX-Z0-nG_DNIMAyNOsz2itA&oe=69ACD18A" />
+        <img src="https://scontent.fsdq4-1.fna.fbcdn.net/v/t1.15752-9/545786260_1129861729261254_816288658321743970_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_ohc=k58-U68kEBIQ7kNvwGIsD90&_nc_oc=AdnUhBHrhFutlGl27634rb-tIdwAEWSvzf69KvrXvaQZYXwl9BmSE_Rwx4gp0-xorPs&_nc_zt=23&_nc_ht=scontent.fsdq4-1.fna&oh=03_Q7cD4gE8DQ7vUdTAQQYFZKJY7TMGARCxTZdixWHaX_T8QivlVg&oe=69ACE763" />
+        <img src="https://scontent.fsdq4-1.fna.fbcdn.net/v/t1.15752-9/540988777_674713168976777_1424976279017522846_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=OkwJdffAdGMQ7kNvwF43iQd&_nc_oc=Adk8qex-YNaw9xYwl29eu_vT0PqHnzlxC0JjdcJW4z_9_BC1RAWehrK7H8Sigi5vulM&_nc_zt=23&_nc_ht=scontent.fsdq4-1.fna&oh=03_Q7cD4gG0Da6g7Ti00EGavE5STVXGZJcYBGEzvBs5dvGd91LALA&oe=69ACC0C7" />
+      </div>
+      <button class="secondary" onclick="volverInicio()">⬅ Volver al inicio</button>
+    </div>
+  </section>
+
+  <script>
+    function mostrarMensaje() {
+      alert(
+        "Mi enana hermosa,\n\n" +
+        "No hay día que no dé gracias por ti.\n" +
+        "Eres mi paz, mi risa, mi aventura favorita.\n" +
+        "Te quiero con todo lo que soy,\n" +
+        "y cada versión de mí que venga después también te va a querer.\n\n" +
+        "Feliz San Valentín, mi amor para siempre ❤️\n" +
+        "Prometo seguir haciéndote sonreír todos los días."
+      );
+    }
+    function irFotos() {
+      document.getElementById('inicio').style.display = 'none';
+      document.getElementById('fotos').style.display = 'block';
+    }
+    function volverInicio() {
+      document.getElementById('fotos').style.display = 'none';
+      document.getElementById('inicio').style.display = 'block';
+    }
+
+    const floatersContainer = document.querySelector('.floaters');
+    const heartSymbols = ['❤️', '💖', '💕', '💗', '💞', '💘', '🫀', '💓'];
+    const stitchImages = [
+      'https://www.cleanpng.com/png-cute-stitch-cute-cartoon-animal-heart-cartoon-anim-8046313/download', // Stitch con hearts cute
+      'https://www.pngwing.com/en/free-png-scwpz/download', // Stitch amoroso
+      'https://www.cleanpng.com/png-cute-stitch-blue-animal-brown-fur-white-spots-long-8045562/download', // Stitch con corazones
+      'https://pngimg.com/uploads/stitch/stitch_PNG54.png' // Stitch clásico cute
+    ];
+
+    function createFloater() {
+      const isHeart = Math.random() > 0.5; // 50/50 para ver más Stitch
+      const item = document.createElement('div');
+      item.classList.add(isHeart ? 'heart-bg' : 'stitch-float');
+
+      if (isHeart) {
+        item.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      } else {
+        const img = document.createElement('img');
+        img.src = stitchImages[Math.floor(Math.random() * stitchImages.length)];
+        img.alt = 'Stitch flotante';
+        img.style.width = '100%';
+        img.onerror = () => { item.remove(); }; // si falla, quita el elemento
+        item.appendChild(img);
+      }
+
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.animationDuration = (Math.random() * 6 + 8) + 's';
+      item.style.animationDelay = Math.random() * 4 + 's';
+      item.style.opacity = Math.random() * 0.3 + 0.7;
+
+      floatersContainer.appendChild(item);
+      setTimeout(() => item.remove(), 16000);
+    }
+
+    setInterval(createFloater, 800); // cada 0.8s para flujo constante
+  </script>
+</body>
+</html>
